@@ -1,0 +1,12 @@
+partdown 3
+part "Sechskantschraube M6" {
+  material "1018 steel"
+  color "#9aa1a8"
+  bought
+  designation "Sechskantschraube M6 x 40 mit glattem Schaft (DIN 931)"
+  sketch head_plan on xy { hex = ngon(6, across: 10 mm) }
+  head = extrude(head_plan, 4 mm)
+  sketch shank_plan on xy { disc = circle(d: 6 mm) }
+  shank = extrude(shank_plan, 40 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

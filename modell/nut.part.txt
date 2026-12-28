@@ -1,0 +1,14 @@
+partdown 3
+part "Spindelmutter T8, Messing" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "T8x8 Messingmutter mit Flansch"
+  sketch flange_plan on xy { disc = circle(d: 22 mm) }
+  flange_disc = extrude(flange_plan, 3.5 mm)
+  sketch barrel_plan on xy { disc = circle(d: 10.2 mm) }
+  barrel = extrude(barrel_plan, 11.5 mm, down: true)
+  bore = hole(flange_disc.top, at: [0, 0], d: 8.1 mm)
+  screws = hole(flange_disc.top, at: ring(center: [0, 0], d: 16 mm, count: 4, start: 45 deg), d: 3.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

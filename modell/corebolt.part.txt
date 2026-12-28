@@ -1,0 +1,18 @@
+partdown 3
+part "Linsenkopfschraube M6" {
+  material "1018 steel"
+  color "#5b6168"
+  bought
+  designation "Linsenkopfschraube M6 x 30 (ISO 7380) mit Scheibe 18 mm"
+  // Unter dem Kopf liegt die große Scheibe auf dem Holz
+  sketch washer_plan on xy { ring = circle(d: 18 mm) }
+  washer = extrude(washer_plan, 1.6 mm)
+  sketch head_plan on xy(1.6 mm) { disc = circle(d: 10.5 mm) }
+  head = extrude(head_plan, 3.3 mm)
+  // Schaft in Kernmaß gezeichnet, das M6-Gewinde schneidet sich in die Kernbohrung
+  sketch shank_plan on xy { disc = circle(d: 5.4 mm) }
+  shank = extrude(shank_plan, 28.4 mm, down: true)
+  sketch socket_plan on head.end { hex = ngon(6, across: 4 mm) }
+  socket = cut(socket_plan, depth: 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

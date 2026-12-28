@@ -1,0 +1,11 @@
+partdown 3
+part "Gummiüberzug" {
+  material "Rubber"
+  color "#24262a"
+  bought
+  designation "Stück Fahrradschlauch, 30 mm breit, stramm über die Rolle gezogen"
+  use roller = part("roller.part")
+  sketch plan on xy { ring = circle(d: 40 mm) - circle(d: 40 mm - 2 * roller.tread) }
+  body = extrude(plan, 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

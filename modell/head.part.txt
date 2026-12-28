@@ -1,0 +1,49 @@
+partdown 3
+part "Messkopf" {
+  material "PETG"
+  color "#1f7a80"
+  made by print(walls: 5, infill: 50)
+  // Trägerplatte zwischen den Pfosten, gezeichnet in Mittelstellung
+  sketch plan on xz(-4 mm) {
+    field = rect(154 mm, 62 mm, center: [0, 141 mm], corner: 7 mm)
+    tongue = rect(34 mm, 40 mm, center: [0, 177 mm], corner: [0, 0, 6 mm, 6 mm])
+    tail = rect(30 mm, 30 mm, center: [-44 mm, 115 mm], corner: [4 mm, 4 mm, 0, 0])
+    outline = round(field + tongue + tail, 2 mm)
+  }
+  plate = extrude(plan, 8 mm, down: true)
+  // Der Motor sitzt 5 mm zurück, sonst stünde die Welle vor
+  sketch boss_plan on xz(-12 mm) { boss = rect(42 mm, 43 mm, center: [56 mm, 134.6 mm], corner: 3 mm) }
+  boss = extrude(boss_plan, 5 mm, down: true)
+  // Arm für die Spindelmutter
+  sketch arm_plan on xy(118 mm) { arm = rect(28 mm, 31 mm, center: [-44 mm, 26.5 mm], corner: [0, 0, 5 mm, 5 mm]) }
+  arm = extrude(arm_plan, 8 mm)
+  sketch gusset_plan on yz(-58 mm) { tri = polygon([[11 mm, 101 mm], [38 mm, 119 mm], [11 mm, 119 mm]]) }
+  gusset_a = extrude(gusset_plan, 3.5 mm)
+  gusset_b = extrude(gusset_plan, 3.5 mm, from: 24.5 mm)
+  // X-Motor und Riemenscheibe
+  pulley_hole = hole(plate.front, at: [57 mm, 134.6 mm], d: 23 mm)
+  motor_screws = hole(plate.front, at: grid(center: [57 mm, 134.6 mm], count: [2, 2], step: [31 mm, 31 mm]), d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 4 mm)
+  // Langloch zum Spannen des Riemens
+  sketch tension_plan on plate.front { slit = slot(from: [-60.5 mm, 134.6 mm], to: [-53.5 mm, 134.6 mm], width: 5.4 mm) }
+  tension = cut(tension_plan)
+  // Gewindeeinsätze M3 für die Querschiene
+  rail_inserts = hole(plate.front, at: row(from: [-62.5 mm, 160 mm], to: [62.5 mm, 160 mm], count: 6), d: 4 mm, depth: 6 mm)
+  // Verschraubung auf dem Hubwagen
+  lift_screws = hole(plate.front, at: grid(center: [0, 135 mm], count: [2, 2], step: [20 mm, 20 mm]), d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 4 mm)
+  // Spindelmutter
+  nut_bore = hole(arm.top, at: [-44 mm, 27 mm], d: 10.6 mm, depth: 8 mm)
+  nut_screws = hole(arm.top, at: ring(center: [-44 mm, 27 mm], d: 16 mm, count: 4, start: 45 deg), d: 3.4 mm, depth: 8 mm)
+  // Höhentaster, zwei M4
+  radial_screws = hole(plate.front, at: [[-9 mm, 183 mm], [9 mm, 183 mm]], d: 4.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lift = place(origin: [0, 25 mm, 135 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame railx = place(origin: [0, 4 mm, 160 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame motor = place(origin: [57 mm, 17 mm, 134.6 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame pulley = place(origin: [57 mm, -1 mm, 134.6 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame idler = place(origin: [-57 mm, -1 mm, 134.6 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame idler_bolt = place(origin: [-57 mm, -5.4 mm, 134.6 mm], z: [0, -1, 0])
+  frame nut = place(origin: [-44 mm, 27 mm, 126 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame x_right = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame x_left = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(plate.front, at: [0, 141 mm])
+}

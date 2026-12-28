@@ -1,0 +1,16 @@
+partdown 3
+part "Antriebsrolle" {
+  material "PETG"
+  color "#1f7a80"
+  made by print(walls: 5, infill: 60)
+  // Sitzt auf der Motorwelle. Der Überzug macht 40 mm daraus.
+  param tread = 1.5 mm in 0.5..3 mm "Dicke des Gummiüberzugs"
+  sketch plan on xy { ring = circle(d: 40 mm - 2 * tread) - circle(d: 5.15 mm) }
+  body = extrude(plan, 30 mm)
+  soft = chamfer(edges(body.top, body.sides, convex), 0.8 mm)
+  // M3-Madenschraube, vor dem Überzug einsetzen
+  sketch grub_plan on yz { grub = circle(d: 4 mm, center: [0, 22 mm]) }
+  grub = cut(grub_plan, from: -20 mm, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

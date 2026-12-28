@@ -1,0 +1,12 @@
+partdown 3
+part "Linearschiene MGN12, 150 mm" {
+  material "1018 steel"
+  color "#aab0b6"
+  bought
+  designation "MGN12 Schiene, {length:mm} mm"
+  param length = 150 mm in 100..400 mm "Länge"
+  sketch section on yz { outline = polygon([[-6 mm, 0], [6 mm, 0], [6 mm, 3.4 mm], [5 mm, 4.4 mm], [6 mm, 5.4 mm], [6 mm, 8 mm], [-6 mm, 8 mm], [-6 mm, 5.4 mm], [-5 mm, 4.4 mm], [-6 mm, 3.4 mm]]) }
+  bar = extrude(section, length, both: true)
+  screws = hole(bar.top, at: row(from: [-length / 2 + 12.5 mm, 0], to: [length / 2 - 12.5 mm, 0], count: 6), d: 3.5 mm, counterbore_d: 6 mm, counterbore_depth: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

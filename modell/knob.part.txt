@@ -1,0 +1,17 @@
+partdown 3
+part "Klemmknopf M6" {
+  material "PETG"
+  color "#f28c28"
+  made by print(walls: 4, infill: 60)
+  sketch plan on xy(3 mm) { grip = round(circle(d: 21 mm) + spin(circle(d: 7 mm, center: [10 mm, 0]), count: 6), 1.5 mm) }
+  grip = extrude(plan, 11 mm)
+  sketch collar_plan on xy { ring = circle(d: 13 mm) }
+  collar = extrude(collar_plan, 4 mm)
+  bore = hole(grip.top, at: [0, 0], d: 6.3 mm)
+  // Sechskantkopf M6 sitzt von außen im Knopf
+  sketch hex_plan on grip.top { hex = ngon(6, across: 10.2 mm) }
+  hex = cut(hex_plan, depth: 5 mm)
+  soft = chamfer(edges(grip.bottom, grip.sides), 0.8 mm)
+  frame print_bed = place(collar.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Höhentaster" {
+  material "PETG"
+  color "#f28c28"
+  made by print(walls: 6, infill: 80)
+  // Steht unter beiden Felgenhörnern
+  sketch side_view on yz(-20 mm) { outline = polygon([[4 mm, 175.5 mm], [4 mm, 201 mm], [-20 mm, 201 mm], [-20 mm, 196 mm], [-7 mm, 191 mm], [-3 mm, 187 mm], [-3 mm, 175.5 mm]]) }
+  body = extrude(side_view, 40 mm)
+  sketch trim_plan on xz(25 mm) { keep_out = rect(8 mm, 17 mm, center: [21 mm, 182 mm]) + rect(8 mm, 17 mm, center: [-21 mm, 182 mm]) }
+  trim = cut(trim_plan, depth: 60 mm)
+  // Langlöcher zum Einstellen der Grundhöhe
+  sketch slots_plan on xz(25 mm) { slits = slot(from: [-9 mm, 180.5 mm], to: [-9 mm, 184.5 mm], width: 4.4 mm) + slot(from: [9 mm, 180.5 mm], to: [9 mm, 184.5 mm], width: 4.4 mm) }
+  slits = cut(slots_plan, depth: 60 mm)
+  frame seats = place(origin: [9 mm, -3 mm, 183 mm], z: [0, -1, 0])
+  frame seats_b = place(origin: [-9 mm, -3 mm, 183 mm], z: [0, -1, 0])
+  frame print_bed = place(body.top, at: [0, -8 mm])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

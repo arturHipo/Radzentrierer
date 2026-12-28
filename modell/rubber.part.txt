@@ -1,0 +1,10 @@
+partdown 3
+part "Gummifuß" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#2b2d30"
+  bought
+  designation "Gummifuß 28 mm"
+  sketch plan on xy { disc = circle(d: 28 mm) }
+  foot = extrude(plan, 12 mm, down: true, draft: 6 deg)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

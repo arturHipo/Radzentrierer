@@ -1,0 +1,10 @@
+partdown 3
+part "Druckfeder" {
+  material "1018 steel"
+  color "#c9a227"
+  bought
+  designation "Druckfeder Draht 0,6 mm, innen 6,5 mm, 18 mm lang, etwa 0,5 N/mm"
+  // Eingebaut 12 mm lang, drückt mit etwa 3 N
+  wire = tube(along: helix(d: 7.1 mm, pitch: 1.425 mm, turns: 8, about: place(origin: [0, 0, 0.3 mm], z: [0, 0, 1], x: [1, 0, 0])), d: 0.58 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

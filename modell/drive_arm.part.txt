@@ -1,0 +1,52 @@
+partdown 3
+part "Schwenkarm" {
+  material "PETG"
+  color "#f28c28"
+  made by print(walls: 5, infill: 50, supports: true)
+  // Drehpunkt P und Motormitte M in der Seitenansicht
+  let py = 71 mm
+  let pz = 165 mm
+  let my = 120 mm
+  let mz = 202.8 mm
+  let uy = 0.7916
+  let uz = 0.6107
+  // Nabe zwischen den Wangen, mit Ast zur Feder und Loch für den Steckbolzen
+  sketch hub_plan on yz(-8.6 mm) {
+    hub = circle(d: 17 mm, center: [py, pz])
+    beam = slot(from: [py, pz], to: [py + 27 mm * uy, pz + 27 mm * uz], width: 16 mm)
+    lock = slot(from: [py, pz], to: [73.4 mm, 178.8 mm], width: 11 mm)
+    tail = polygon([[69 mm, 158 mm], [79 mm, 143 mm], [79 mm, 128.5 mm], [87 mm, 128.5 mm], [87 mm, 146 mm], [80 mm, 162 mm]])
+    outline = hub + beam + lock + tail
+  }
+  hub = extrude(hub_plan, 17.2 mm)
+  // Übergang zur Motorplatte neben der Rolle
+  sketch bridge_plan on yz(-8.6 mm) { bridge = polygon([[85.11 mm, 185.99 mm], [94.61 mm, 193.32 mm], [104.38 mm, 180.65 mm], [94.88 mm, 173.32 mm]]) }
+  bridge = extrude(bridge_plan, 31.6 mm)
+  sketch plate_plan on yz(17 mm) {
+    beam = slot(from: [97.12 mm, 185.15 mm], to: [my, mz], width: 16 mm)
+    face = circle(d: 54 mm, center: [my, mz])
+    grip = slot(from: [my, mz], to: [144.54 mm, 221.73 mm], width: 16 mm)
+    outline = beam + face + grip
+  }
+  plate = extrude(plate_plan, 6 mm)
+  frame motor = place(origin: [23 mm, my, mz], z: [-1, 0, 0], x: [0, uy, uz])
+  sketch motor_plan on motor {
+    pilot = circle(d: 23 mm)
+    bores = repeat(circle(d: 3.4 mm), at: grid(center: [0, 0], count: [2, 2], step: [31 mm, 31 mm]))
+    outline = pilot + bores
+  }
+  motor_holes = cut(motor_plan)
+  // Schraubenköpfe versenkt, sonst streifen sie die Rolle
+  sketch heads_plan on yz(20.2 mm) { heads = repeat(circle(d: 6.2 mm), at: [[117.196 mm, 181.064 mm], [98.264 mm, 205.604 mm], [141.736 mm, 199.996 mm], [122.804 mm, 224.536 mm]]) }
+  heads = cut(heads_plan, depth: 5 mm)
+  sketch pin_plan on yz { bores = circle(d: 6.2 mm, center: [py, pz]) + circle(d: 5.4 mm, center: [73.4 mm, 178.8 mm]) }
+  pins = cut(pin_plan)
+  // Durchgang für den Schraubendreher zur oberen Klemmschraube
+  sketch key_plan on xz(-90 mm) { key = circle(d: 7 mm, center: [0, 149 mm]) }
+  key = cut(key_plan)
+  sketch peg_plan on xz(-79 mm) { peg = circle(d: 9 mm, center: [0, 136 mm]) }
+  peg = extrude(peg_plan, 4 mm)
+  frame pivot_at = place(origin: [0, py, pz], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [23 mm, my, mz], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

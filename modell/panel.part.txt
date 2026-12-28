@@ -1,0 +1,18 @@
+partdown 3
+part "Frontplatte" {
+  material "PETG"
+  color "#e9ecee"
+  made by print(walls: 3, infill: 30)
+  use screen = part("touch.part")
+  sketch plan on xy { outline = rect(160 mm, 95 mm, corner: 4 mm) }
+  plate = extrude(plan, 3 mm)
+  // Fenster für die Bildfläche des Touchdisplays, Größe kommt aus dessen Maßen
+  sketch window_plan on plate.top { window = rect(screen.view_w, screen.view_h, corner: 1 mm) }
+  window = cut(window_plan)
+  rim = chamfer(edges(plate.top, window.walls), 1.5 mm)
+  // Vier M3 x 14 halten das Display von hinten, mit Abstandshülsen 5 mm
+  screen_screws = hole(plate.top, at: grid(center: [screen.shift_x, screen.shift_y], count: [2, 2], step: [screen.hole_w, screen.hole_h]), d: 3.4 mm)
+  corners = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [148 mm, 83 mm]), d: 3.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

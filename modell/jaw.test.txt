@@ -1,0 +1,41 @@
+{
+ "title": "Tastarm blockiert",
+ "format": "5.160",
+ "target": 3,
+ "maxDeflection": "1 mm",
+ "body": "jaw_r",
+ "inputs": [
+  "jaw_r.low = 0"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1qlljr2166136261;axis=z;parts=1bcgz,1,0 1rgnp,3,0 2hyzw,2,0 3qtsf,2,0 49k5b,2,1 4iv5w,2,1 4v8hu,3,1 5oc6w,1,0 7nbpt,1,0 7nt0o,1,0 7tmys,1,0 8wz28,2,1 a9fwt,3,1 acm94,1,0 bd1yz,1,1 bi7b4,2,1 bohrf,2,0 ddj9l,1,0 de7y7,2,0 ewqef,1,0 g2zoy,4,2 gi6uc,3,0 gxwrm,2,1 gzcab,1,0 ic7df,1,0 jg9o5,2,1 jgpy2,1,0 kjl90,1,0 lbr0u,2,0 mc2u2,1,0 mqyj3,1,1 ojxsz,1,0 q1tia,4,0 q7moh,2,0 qb1be,1,0 qlf9x,1,1 qoksu,1,0 qzfe8,1,0 rrmd8,2,0 skaq5,36,1 t3b50,2,1 wiyr7,1,1 yijcm,1,0;49k5b:contact=-9,45.4,17,29 -19,2.6,-17.8,-10.2 136,229,205.2,212.8;4iv5w:contact=-9,45.4,44,45.4 -19,2.6,-19,1 136,229,194,224;4v8hu:contact=-9,45.4,0.3,45.4 -19,2.6,-9,1 136,229,146.5,173.5;8wz28:contact=-9,45.4,12,17 -19,2.6,-19,-8.2 136,229,204,214;a9fwt:contact=-9,45.4,13.9,45.4 -19,2.6,-7,2.6 136,229,136,155.7;bd1yz:contact=-9,45.4,-9,42.1 -19,2.6,-4,2 136,229,136,141.6;bi7b4:contact=-9,45.4,5.6,45.4 -19,2.6,-19,-8.2 136,229,204,214;g2zoy:contact=-9,45.4,31.2,31.2,36.8,36.8 -19,2.6,-19,-19,-13.5,-13.5 136,229,191.2,221.2,196.8,226.8;gxwrm:contact=-9,45.4,27.6,43.4 -19,2.6,-19,-19 136,229,189,229;jg9o5:contact=-9,45.4,0,12 -19,2.6,-19,-8.2 136,229,204,214;mqyj3:contact=-9,45.4,-9,32 -19,2.6,-19,2.6 136,229,213.1,229;qlf9x:contact=-9,45.4,-9,-2 -19,2.6,-19,2.6 136,229,175.5,201;skaq5:contact=-9,45.4,-9,-9 -19,2.6,-7,2.6 136,229,179.5,186.5;t3b50:contact=-9,45.4,-9,45.4 -19,2.6,-4,2.6 136,229,154,166;wiyr7:contact=-9,45.4,27,43 -19,2.6,-5,2.6 136,229,136,142.6;4v8hu:material=1018 steel;jaw_r.low %3D 0 @ jaw_r.low:1:0 @ jaw_r.low %3D 0=true;bi7b4:layout=1020,49.6,-22,-14,209,54.4,21.6,93;#=mmj514",
+  "touches": "0=0.69;0:4v8hu=0.58;1=1;1:bi7b4=1",
+  "strength": "formed=",
+  "answer": "source=d1qlljr2166136261;axis=z;solid=3401188649;strength=2765584096;up=[0,0,1];asked=4275857882;seconds=16"
+ },
+ "partBox": [
+  [-9,-19,136],
+  [45.4,2.6,229]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Führungswagen",
+   "faces": [
+    "arm flat [0,1,0] from [0.6,-9,136.34] to [45.4,-9,229] 0t7z-lpm3-51-@q84z"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Motor drückt",
+   "faces": [
+    "bolt_hole hole [-1,0,0] from [29,-17.15,205.85] to [44,-10.85,212.15] 0t7z-lpm3-314-@vy9p"
+   ],
+   "force": ["60 N",0,0]
+  }
+ ]
+}

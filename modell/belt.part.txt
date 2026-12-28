@@ -1,0 +1,10 @@
+partdown 3
+part "Zahnriemen GT2, 6 mm" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#26282b"
+  bought
+  designation "GT2 6 mm breit, 300 mm Stück"
+  sketch loop on xz(-2 mm) { outline = slot(from: [-57 mm, 134.6 mm], to: [57 mm, 134.6 mm], width: 14.1 mm) - slot(from: [-57 mm, 134.6 mm], to: [57 mm, 134.6 mm], width: 12.3 mm) }
+  belt = extrude(loop, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Umlenkrolle GT2, 20 Zähne, 5 mm Bohrung" {
+  material "6061-T6"
+  color "#d5d9dd"
+  bought
+  designation "GT2 Umlenkrolle 20 Zähne, 5 mm Bohrung"
+  sketch half on xz { outline = polygon([[2.6 mm, -4.4 mm], [8 mm, -4.4 mm], [8 mm, -3.4 mm], [6 mm, -3.4 mm], [6 mm, 3.4 mm], [8 mm, 3.4 mm], [8 mm, 4.4 mm], [2.6 mm, 4.4 mm]]) }
+  wheel = revolve(half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

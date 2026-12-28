@@ -1,0 +1,41 @@
+partdown 3
+part "Schalterhalter" {
+  material "PETG"
+  color "#1f7a80"
+  made by print(walls: 5, infill: 100)
+  use switch = part("switch.part")
+  // Höhe über dem Tastarm, darunter hängen Schalter und Stecker frei
+  let high = 9.5 mm
+  let edge = 9.6 mm
+  let up = 4 mm
+  let hole_x = edge - switch.hole_in
+  let ya = up + switch.plunger_at - switch.hole_end
+  let yb = ya - switch.pitch
+  // Nullpunkt: Mitte der Auflage am Tastarm, z zeigt vom Arm weg
+  sketch plan on xy { outline = rect(15.8 mm, 40 mm, center: [1.5 mm, 0], corner: 1 mm) }
+  plate = extrude(plan, 2.5 mm)
+  // Auflagen für die Platine: hinten eine Leiste, vorn je eine Stütze am Loch
+  sketch rest_plan on xy {
+    back = rect(1.8 mm, 26 mm, center: [-5.5 mm, 7 mm])
+    end = rect(15.8 mm, 2.9 mm, center: [1.5 mm, 18.55 mm])
+    mid = rect(7.4 mm, 6.4 mm, center: [5.7 mm, yb])
+    outline = back + end + mid
+  }
+  rests = extrude(rest_plan, high)
+  // Langlöcher M3: Platine 0,8 mm vor und zurück schieben
+  sketch slit_plan on xy(high) { slits = slot(from: [hole_x - 0.8 mm, ya], to: [hole_x + 0.8 mm, ya], width: 3.4 mm) + slot(from: [hole_x - 0.8 mm, yb], to: [hole_x + 0.8 mm, yb], width: 3.4 mm) }
+  slits = cut(slit_plan, depth: high)
+  // Nuten auf der Rückseite halten die M3-Muttern fest
+  sketch nut_plan on xy { grooves = rect(8.2 mm, 5.7 mm, center: [6.6 mm, ya]) + rect(8.2 mm, 5.7 mm, center: [6.6 mm, yb]) }
+  grooves = cut(nut_plan, from: -3.4 mm, depth: 3.4 mm)
+  // Senkschrauben zum Arm, liegen flach unter der Platine
+  arm_screws = hole(plate.top, at: [[0, 15 mm], [0, -15 mm]], d: 3.4 mm, countersink_d: 6.2 mm)
+  // Platz für den Schraubendreher neben der oberen Auflage
+  sketch access_plan on xy(high) { bore = circle(d: 6.6 mm, center: [0, 15 mm]) }
+  access = cut(access_plan, depth: high - 2.5 mm)
+  frame switch_at = place(origin: [edge, up, high], z: [0, 0, 1], x: [1, 0, 0])
+  frame seats = place(origin: [0, 15 mm, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seats_b = place(origin: [0, -15 mm, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [1.5 mm, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

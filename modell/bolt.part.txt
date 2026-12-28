@@ -1,0 +1,18 @@
+partdown 3
+part "Zylinderschraube" {
+  material "1018 steel"
+  color "#5b6168"
+  bought
+  designation "Zylinderschraube M{d:mm} x {length:mm}"
+  param d = 5 mm in 3..8 mm "Gewinde"
+  param length = 35 mm in 6..120 mm "Länge"
+  param head_d = 8.5 mm in 4..16 mm "Kopfdurchmesser"
+  param head_h = 5 mm in 1.5..10 mm "Kopfhöhe"
+  sketch head_plan on xy { disc = circle(d: head_d) }
+  head = extrude(head_plan, head_h)
+  sketch shank_plan on xy { disc = circle(d: d) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch socket_plan on head.top { hex = ngon(6, across: d * 0.8) }
+  socket = cut(socket_plan, depth: head_h * 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

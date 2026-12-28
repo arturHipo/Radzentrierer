@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Führt elegoo.bin auf einem nachgebildeten Board aus: STM32F103 (Unicorn), Display, Touch, Motoren.
+Aufruf: python3 test/emulator.py elegoo.bin [Ordner für Bilder]   (pip install unicorn pillow)"""
+import struct, sys, pathlib
+from array import array
+from unicorn import *
+from unicorn.arm_const import *
+from PIL import Image
+MUSTER = bytes.fromhex('A3BDAD0D4111BB8DDC802DD0D2C49B1E26EBE3334A15E40AB3B13C93BBAFF73E')
+RCC, SCHRITTE_JE_TAKT = 0x40021000, 4500  # etwa 100 us bei 72 MHz
+GPIO = {0x40010800 + 0x400 * i: 'ABCDE'[i] for i in range(5)}
+
+class Board:
+    def __init__(s, datei, kennung=0x9488, flash=None):
+        d = bytearray(open(datei, 'rb').read())
+        for i in range(320, min(31040, len(d))): d[i] ^= MUSTER[i & 31]  # wie der Bootloader
+        s.uc = uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
+        uc.mem_map(0x08000000, 0x80000); uc.mem_write(0x08000000, b'\xff' * 0x80000)
+        uc.mem_write(0x08007000, bytes(d))
+        if flash: uc.mem_write(0x0807F800, flash)
+        uc.mem_map(0x20000000, 0x10000)
+        s.reg = {}
+        uc.mmio_map(0x40000000, 0x30000, s.lies, 0, s.schreib, 0)
+        uc.mmio_map(0xA0000000, 0x1000, s.lies, 0xA0000000, s.schreib, 0xA0000000)
+        uc.mmio_map(0xE000E000, 0x1000, s.lies, 0xE000E000, s.schreib, 0xE000E000)
+        uc.mmio_map(0x60010000, 0x20000, s.lcd_lies, 0, s.lcd_schreib, 0)
+        s.out = {p: 0 for p in 'ABCDE'}
+        s.pos = [0, 0]; s.letzter = [0, 0]; s.kuerzester = 10**9; s.takt = 0
+        s.bild = array('H', [0x1234]) * (480 * 320); s.kennung = kennung
+        s.cmd = 0; s.par = []; s.madctl = None; s.log = []; s.win = [0, 0, 479, 319]; s.cx = s.cy = 0; s.nr = 0
+        s.druck = None; s.bits = 0; s.wort = 0; s.miso = 0; s.heizung = False
+        sp, pc = struct.unpack('<II', uc.mem_read(0x08007000, 8))
+        s.vekt = struct.unpack('<48I', uc.mem_read(0x08007000, 192))
+        uc.reg_write(UC_ARM_REG_SP, sp); s.pc = pc
+    def lies(s, uc, off, size, basis):
+        a = off + (basis or 0x40000000)
+        v = s.reg.get(a, 0)
+        if a == RCC: v |= (v & 1) << 1 | (v & 1 << 16) << 1 | (v & 1 << 24) << 1
+        elif a == RCC + 4: v = v & ~0xC | (v & 3) << 2
+        elif a == 0x40010C08: v = s.miso << 14
+        elif a == 0x4002200C: v = 0
+        return v
+    def schreib(s, uc, off, size, v, basis):
+        a = off + (basis or 0x40000000)
+        s.reg[a] = v
+        g = GPIO.get(a & ~0x3FF)
+        if g and a & 0x3FF == 0x10: s.bsrr(g, v)
+        elif a == 0x40022010 and v & 0x40: s.uc.mem_write(0x0807F800, b'\xff' * 2048)
+    def bsrr(s, g, v):
+        alt = s.out[g]; neu = alt & ~(v >> 16) | v & 0xFFFF; s.out[g] = neu; hoch = neu & ~alt; ab = alt & ~neu
+        if g == 'E' and hoch & 8 and not neu & 16: s.schritt(0, 1 if neu & 4 else -1)
+        if g == 'B' and hoch & 32 and not neu & 256: s.schritt(1, -1 if neu & 16 else 1)
+        if s.out['C'] & 8 or s.out['A'] & 1: s.heizung = True
+        if g == 'A' and ab & 128: s.bits = 0; s.wort = 0
+        if g == 'B' and not s.out['A'] & 128:
+            if hoch & 1 << 13:
+                if s.bits or neu >> 15 & 1:
+                    s.bits += 1
+                    if s.bits <= 8: s.wort = s.wort << 1 | neu >> 15 & 1
+            elif ab & 1 << 13 and s.bits >= 8:
+                w = 0
+                if s.druck: w = {0x90: s.druck[0], 0xD0: s.druck[1], 0xB0: 900}.get(s.wort, 0)
+                k = s.bits - 9
+                s.miso = w >> (11 - k) & 1 if 0 <= k < 12 else 0
+                if s.bits == 24: s.bits = 0; s.wort = 0; s.miso = 0
+    def schritt(s, n, d):
+        s.pos[n] += d
+        if s.letzter[n]: s.kuerzester = min(s.kuerzester, s.takt - s.letzter[n])
+        s.letzter[n] = s.takt
+    def lcd_lies(s, uc, off, size, _):
+        s.nr += 1
+        return {3: s.kennung >> 8, 4: s.kennung & 255}.get(s.nr, 0) if s.cmd == 0xD3 else 0
+    def lcd_schreib(s, uc, off, size, v, _):
+        if off == 0xFFFE:
+            s.cmd = v; s.par = []; s.nr = 0
+            if v == 0x2C: s.cx, s.cy = s.win[0], s.win[1]
+            return
+        if s.cmd == 0x2C:
+            s.bild[s.cy * 480 + s.cx] = v
+            s.cx += 1
+            if s.cx > s.win[2]: s.cx = s.win[0]; s.cy = s.cy + 1 if s.cy < s.win[3] else s.win[1]
+            return
+        s.par.append(v)
+        if s.cmd == 0x36: s.madctl = v
+        if s.cmd in (0x2A, 0x2B) and len(s.par) == 4:
+            i = s.cmd - 0x2A; s.win[i] = s.par[0] << 8 | s.par[1]; s.win[i + 2] = s.par[2] << 8 | s.par[3]
+            assert s.win[i] <= s.win[i + 2] <= (479, 319)[i], s.win
+    def irq(s, nr):
+        c = s.uc.context_save()
+        s.uc.reg_write(UC_ARM_REG_XPSR, 0x01000000)
+        s.uc.reg_write(UC_ARM_REG_LR, 0x08000101)
+        s.uc.emu_start(s.vekt[nr], 0x08000100, count=20000)
+        assert s.uc.reg_read(UC_ARM_REG_PC) & ~1 == 0x08000100, 'Interrupt %d haengt' % nr
+        s.uc.context_restore(c)
+    def lauf(s, ms):
+        for _ in range(int(ms * 10)):
+            s.uc.emu_start(s.pc | 1, 0xFFFFFFFE, count=SCHRITTE_JE_TAKT)
+            s.takt += 1
+            n = 0
+            while s.uc.reg_read(UC_ARM_REG_PRIMASK) & 1:
+                s.uc.emu_start(s.uc.reg_read(UC_ARM_REG_PC) | 1, 0xFFFFFFFE, count=20); n += 1
+                if n > 2000 : break
+            else:
+                if s.reg.get(0x40000000, 0) & 1: s.irq(44)
+                if s.takt % 10 == 0 and s.reg.get(0xE000E010, 0) & 1: s.irq(15)
+            s.pc = s.uc.reg_read(UC_ARM_REG_PC)
+    def roh(s, x, y): return (int(3700 - y * 10.2 + x * 0.05), int(300 + x * 7.1))
+    def tipp(s, x, y, ms=70, nach=250):
+        s.druck = s.roh(x, y); s.lauf(ms); s.druck = None; s.lauf(nach)
+    def speichere(s, name):
+        im = Image.frombytes('RGB', (480, 320), b''.join(bytes(((p >> 11) * 255 // 31, (p >> 5 & 63) * 255 // 63, (p & 31) * 255 // 31)) for p in s.bild))
+        im.save(name)
+
+def kalibriere(b):
+    for x, y in ((40, 40), (440, 160), (240, 280), (120, 200)): b.tipp(x, y, 400, 250)
+
+if __name__ == '__main__':
+    datei = sys.argv[1]; ziel = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else '.'); ziel.mkdir(exist_ok=True)
+    b = Board(datei); b.lauf(1100); b.speichere(ziel / '0_touch.png'); assert b.madctl == 0xA8
+    kalibriere(b); b.speichere(ziel / '1_null_seite.png')
+    b.tipp(60, 260); print('Zu, 0,1 mm:', b.pos); assert b.pos == [-8, 0]
+    b.tipp(60, 260, 1500, 300); print('Zu gehalten:', b.pos); assert b.pos[0] < -50
+    b.tipp(360, 260, 70, 2700); p0 = b.pos[0]; b.speichere(ziel / '2_null_hoehe.png')
+    b.tipp(60, 260); b.tipp(360, 260); h0 = b.pos[1]; print('Hoehe 1 mm ab:', h0); assert h0 == -400
+    b.speichere(ziel / '3_messen.png'); n0 = p0 - 2160; print('Null bei', n0)
+    b.tipp(220, 180); b.tipp(60, 260, 1200, 700); s = b.pos[0]; b.tipp(130, 180); b.tipp(290, 260); b.tipp(60, 260); b.tipp(60, 260); b.tipp(60, 260)
+    print('Marke bei', s, 'danach', b.pos[0]); b.speichere(ziel / '4_marke.png'); assert b.pos[0] == s - 24
+    b.tipp(400, 260, 70, 250); b.speichere(ziel / '5_faehrt.png'); b.tipp(240, 100); halt = b.pos[0]; b.lauf(400)
+    assert b.pos[0] == halt and halt < p0; print('Angehalten bei', halt, 'von', p0)
+    b.tipp(400, 260, 70, 2500); assert b.pos[0] == p0; b.tipp(400, 260, 70, 2500); assert b.pos[0] == s + 80, (b.pos, s)
+    b.tipp(350, 70); b.tipp(220, 180); b.tipp(170, 260, 1500, 500); assert b.pos[1] > h0 + 800; print('Hoehe:', b.pos[1] - h0)
+    b.speichere(ziel / '6_hoehe.png'); b.tipp(430, 180); b.speichere(ziel / '7_menue.png')
+    b.tipp(100, 140, 70, 500); f = bytes(b.uc.mem_read(0x0807F800, 64)); b.tipp(60, 260); q = b.pos[0]
+    print('Heizausgaenge je an:', b.heizung, ' kuerzester Schrittabstand:', b.kuerzester * 100, 'us'); assert not b.heizung
+    c = Board(datei, 0x9486, f); c.lauf(1100); assert c.madctl == 0xE8; c.speichere(ziel / '8_neustart.png')
+    c.tipp(60, 260); print('Nach Neustart, Motor umgekehrt:', c.pos); assert c.pos[0] == 8
+    print('Alles bestanden')

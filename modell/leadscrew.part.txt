@@ -1,0 +1,11 @@
+partdown 3
+part "Trapezspindel T8x8" {
+  material "304 stainless"
+  color "#c4c9ce"
+  bought
+  designation "T8x8 Spindel, {length:mm} mm"
+  param length = 120 mm in 100..400 mm "Länge"
+  sketch plan on xy { rod = circle(d: 8 mm) }
+  rod = extrude(plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

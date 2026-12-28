@@ -1,0 +1,47 @@
+partdown 3
+part "Touchdisplay 3,5 Zoll" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#b3261e"
+  bought
+  designation "Touchdisplay vom Neptune 2, vorhanden"
+  // Rahmenbreite, Rahmentiefe, Platine und Lochabstände sind gemessen
+  param frame_d = 5 mm in 2..8 mm "Metallrahmen über der Platine"
+  param frame_w = 86.2 mm in 70..100 mm "Metallrahmen Breite"
+  // rough: übrige Maße aus Fotos abgeschätzt, etwa 1 mm genau, bitte nachmessen
+  param frame_h = 57 mm in 50..70 mm "Metallrahmen Höhe"
+  param board_w = 92 mm in 80..130 mm "Platine Breite"
+  param board_h = 75 mm in 50..85 mm "Platine Höhe"
+  param view_w = 74 mm in 60..90 mm "Bildfläche Breite"
+  param view_h = 50 mm in 40..60 mm "Bildfläche Höhe"
+  param hole_w = 80 mm in 70..124 mm "Lochabstand waagerecht"
+  param hole_h = 70 mm in 40..74 mm "Lochabstand senkrecht"
+  param shift_x = -2.5 mm in -6..6 mm "Platinenmitte neben Bildmitte"
+  param shift_y = 2.2 mm in -6..6 mm "Platinenmitte über Bildmitte"
+  // Glas liegt von hinten an der Frontplatte
+  sketch glass_plan on xy(-frame_d) { glass = rect(frame_w, frame_h, center: [-2.75 mm, 0]) }
+  glass = extrude(glass_plan, frame_d)
+  sketch board_plan on xy(-frame_d - 1.6 mm) { board = rect(board_w, board_h, center: [shift_x, shift_y], corner: 2 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  holes = hole(board.top, at: grid(center: [shift_x, shift_y], count: [2, 2], step: [hole_w, hole_h]), d: 3.2 mm)
+  // Summer auf der Rückseite, Durchmesser und Höhe geschätzt
+  sketch buzzer_plan on board.bottom { buzzer = circle(d: 12 mm, center: [-14 mm, -32.7 mm]) }
+  buzzer = extrude(buzzer_plan, 9.5 mm)
+  color buzzer "#2b2e33"
+  sketch image_plan on glass.top { image = rect(view_w - 1 mm, view_h - 2 mm) }
+  image = cut(image_plan, depth: 0.3 mm)
+  sketch digits_plan on image.floor {
+    a = text("12,94", height: 8 mm, font: bold, at: [-17 mm, 2 mm], align: center)
+    b = text("38,50", height: 8 mm, font: bold, at: [19 mm, 2 mm], align: center)
+    c = rect(34 mm, 4 mm, center: [-17 mm, 19 mm])
+    d = rect(16 mm, 10 mm, center: [-26 mm, -15 mm], corner: 1 mm)
+    e = rect(16 mm, 10 mm, center: [-8.5 mm, -15 mm], corner: 1 mm)
+    f = rect(16 mm, 10 mm, center: [9 mm, -15 mm], corner: 1 mm)
+    g = rect(16 mm, 10 mm, center: [26.5 mm, -15 mm], corner: 1 mm)
+  }
+  digits = extrude(digits_plan, 0.2 mm)
+  color glass.sides "#2b2e33"
+  color glass.top "#2b2e33"
+  color image.floor "#16232a"
+  color digits.end "#f28c28"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

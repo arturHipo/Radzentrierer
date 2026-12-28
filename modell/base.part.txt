@@ -1,0 +1,37 @@
+partdown 3
+part "Grundplatte" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#d9b98a"
+  made by saw then drill
+  or made by cnc_router
+  param width = 330 mm in 300..500 mm "Breite"
+  param depth = 380 mm in 340..600 mm "Tiefe"
+  param thick = 18 mm in 15..24 mm "Dicke"
+  sketch plan on xy { outline = rect(width, depth, center: [0, -35 mm], corner: 14 mm) }
+  plate = extrude(plan, thick, down: true)
+  // Schrauben der beiden Pfostenfüße
+  post_holes = hole(plate.top, at: [[81.5 mm, 38 mm], [81.5 mm, -38 mm], [138 mm, 38 mm], [138 mm, -38 mm], [-81.5 mm, 38 mm], [-81.5 mm, -38 mm], [-138 mm, 38 mm], [-138 mm, -38 mm]], d: 6.5 mm)
+  // Schrauben des Z-Bocks
+  z_holes = hole(plate.top, at: [[-56 mm, 72 mm], [0, 74 mm], [33 mm, 72 mm], [33 mm, 28 mm]], d: 5.5 mm)
+  // Schrauben des Bedienpults
+  console_holes = hole(plate.top, at: [[-66 mm, -145 mm], [66 mm, -145 mm]], d: 4.5 mm)
+  // Zwei Netzteilhalter, M4 von unten
+  psu_holes = hole(plate.top, at: [[-66 mm, 111 mm], [-66 mm, 141 mm], [78 mm, 111 mm], [78 mm, 141 mm]], d: 4.5 mm)
+  // M6 von unten in die Kernbohrung der beiden Pfosten und des Mastes
+  core_holes = hole(plate.top, at: [[95 mm, 0], [-95 mm, 0], [0, 40 mm]], d: 6.5 mm)
+  // Muttern und Schraubenköpfe bleiben unten versenkt
+  sketch sink on plate.bottom {
+    cups = repeat(circle(d: 14 mm), at: [[-56 mm, -72 mm], [0, -74 mm], [33 mm, -72 mm], [33 mm, -28 mm], [-66 mm, 145 mm], [66 mm, 145 mm]])
+    small = repeat(circle(d: 10 mm), at: [[-66 mm, -111 mm], [-66 mm, -141 mm], [78 mm, -111 mm], [78 mm, -141 mm]])
+    big = repeat(circle(d: 20 mm), at: [[81.5 mm, 38 mm], [81.5 mm, -38 mm], [138 mm, 38 mm], [138 mm, -38 mm], [-81.5 mm, 38 mm], [-81.5 mm, -38 mm], [-138 mm, 38 mm], [-138 mm, -38 mm]])
+    core = repeat(circle(d: 20 mm), at: [[95 mm, 0], [-95 mm, 0], [0, -40 mm]])
+    all = cups + big + small + core
+  }
+  nut_cups = cut(sink, depth: 7 mm)
+  soft_rim = fillet(edges(plate.top, plate.sides), 2 mm)
+  frame core_seats = place(origin: [95 mm, 0, -11 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame core_seats_b = place(origin: [-95 mm, 0, -11 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame core_seats_c = place(origin: [0, 40 mm, -11 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame feet = place(plate.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

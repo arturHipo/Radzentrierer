@@ -1,0 +1,11 @@
+partdown 3
+part "Sicherungskeil" {
+  material "PETG"
+  color "#1f7a80"
+  made by print(walls: 5, infill: 60)
+  // Steigung 8 Grad: klemmt Achsen von 9 bis 15 mm und löst sich nicht von selbst
+  sketch side_view on yz(51.9 mm) { outline = polygon([[-46 mm, 543.7 mm], [55 mm, 543.7 mm], [55 mm, 535.95 mm], [-11.4 mm, 526.6 mm], [-46 mm, 526.6 mm]], corner: 1.5 mm) }
+  key = extrude(side_view, 4.2 mm)
+  frame print_bed = place(key.left, at: [-4 mm, 534 mm])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

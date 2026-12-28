@@ -1,0 +1,17 @@
+partdown 3
+part "Aluprofil 30x30 Nut 6" {
+  material "6061-T6"
+  color "#c9ced3"
+  bought
+  designation "Aluprofil 30x30 Nut 6, {length:mm} mm"
+  param length = 500 mm in 100..1000 mm "Länge"
+  // Querschnitt mit vier Nuten 6 mm, 9,9 mm tief
+  let slot_c = formula(is: polygon([[-3.1 mm, 16 mm], [-3.1 mm, 12.2 mm], [-8 mm, 12.2 mm], [-8 mm, 9.6 mm], [-3.5 mm, 5.1 mm], [3.5 mm, 5.1 mm], [8 mm, 9.6 mm], [8 mm, 12.2 mm], [3.1 mm, 12.2 mm], [3.1 mm, 16 mm]]))
+  sketch section on xy {
+    notch = slot_c()
+    core = circle(d: 5.5 mm)
+    outline = rect(30 mm, 30 mm, corner: 1.5 mm) - spin(notch, count: 4) - core
+  }
+  bar = extrude(section, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

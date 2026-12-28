@@ -1,0 +1,28 @@
+partdown 3
+part "Antriebsbock" {
+  material "PETG"
+  color "#1f7a80"
+  made by print(walls: 5, infill: 40, supports: true)
+  // Sitzt hinten in der Nut des Mastes und lässt sich in der Höhe verschieben
+  sketch plan on xz(-55 mm) { outline = rect(30 mm, 78 mm, center: [0, 153 mm], corner: 2 mm) }
+  plate = extrude(plan, 6 mm, down: true)
+  // Zwei Wangen halten den Schwenkarm
+  sketch cheek_plan on yz(-15 mm) { outline = polygon([[60 mm, 152 mm], [75 mm, 153 mm], [83 mm, 160 mm], [83 mm, 182 mm], [77 mm, 186 mm], [60 mm, 190 mm]], corner: 2 mm) }
+  cheek_a = extrude(cheek_plan, 5.8 mm)
+  cheek_b = extrude(cheek_plan, 5.8 mm, from: 24.2 mm)
+  // Drehpunkt M6 und Steckbolzen 5 mm für die abgeklappte Stellung
+  sketch pin_plan on yz(-15 mm) { bores = circle(d: 6.3 mm, center: [71 mm, 165 mm]) + circle(d: 5.2 mm, center: [76.7 mm, 177.8 mm]) }
+  bores = cut(pin_plan)
+  // Zapfen für die Druckfeder
+  sketch peg_plan on xz(-61 mm) { peg = circle(d: 9 mm, center: [0, 136 mm]) }
+  peg = extrude(peg_plan, 4 mm, down: true)
+  sketch screw_plan on xz(-61 mm) { bores = circle(d: 6.5 mm, center: [0, 121 mm]) + circle(d: 6.5 mm, center: [0, 149 mm]) }
+  screws = cut(screw_plan)
+  frame seat_a = place(origin: [0, 61 mm, 121 mm], z: [0, 1, 0])
+  frame seat_b = place(origin: [0, 61 mm, 149 mm], z: [0, 1, 0])
+  frame pivot = place(origin: [0, 71 mm, 165 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pivot_bolt = place(origin: [15 mm, 71 mm, 165 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame spring_at = place(origin: [0, 61 mm, 136 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 55 mm, 153 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

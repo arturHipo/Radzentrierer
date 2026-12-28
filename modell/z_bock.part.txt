@@ -1,0 +1,39 @@
+partdown 3
+part "Z-Bock" {
+  material "PETG"
+  color "#1f7a80"
+  made by print(walls: 5, infill: 40, supports: true)
+  // rough: für 40 mm lange Motoren, bei längerem Motor diesen Wert anheben
+  param motor_top = 42 mm in 30..60 mm "Höhe der Motorfläche"
+  sketch foot_plan on xy { outline = rect(112 mm, 34 mm, center: [-13.5 mm, 67 mm], corner: 6 mm) + rect(26 mm, 66 mm, center: [29.5 mm, 51 mm], corner: 6 mm) }
+  foot = extrude(foot_plan, 7 mm)
+  // Hülse für den Mast
+  sketch sleeve_plan on xy { outline = rect(42.4 mm, 42.4 mm, center: [0, 40 mm], corner: 2 mm) }
+  sleeve = extrude(sleeve_plan, motor_top + 6 mm)
+  // Rück- und Seitenwand tragen die Motorplatte
+  sketch wall_plan on xy { outline = rect(50.5 mm, 6 mm, center: [-44.25 mm, 51.8 mm]) + rect(3.8 mm, 50 mm, center: [-67.6 mm, 29.8 mm]) }
+  walls = extrude(wall_plan, motor_top + 6 mm)
+  sketch deck_plan on xy(motor_top) { outline = rect(50.5 mm, 50 mm, center: [-44.25 mm, 29.8 mm], corner: [3 mm, 0, 0, 3 mm]) }
+  deck = extrude(deck_plan, 6 mm)
+  // Rippen hinter dem Mast
+  sketch rib_plan on yz(-17 mm) { tri = polygon([[60 mm, 5 mm], [83 mm, 5 mm], [83 mm, 9 mm], [61 mm, 44 mm], [58 mm, 44 mm]]) }
+  rib_a = extrude(rib_plan, 5 mm)
+  rib_b = extrude(rib_plan, 5 mm, from: 29 mm)
+  // Platz für das untere Schienenende
+  sketch rail_gap on xz(-26 mm) { gap = rect(16 mm, 20 mm, center: [0, 52 mm]) }
+  rail_notch = cut(rail_gap, from: -10 mm, depth: 10 mm)
+  sketch bore on xy { outline = rect(30.4 mm, 30.4 mm, center: [0, 40 mm], corner: 1 mm) }
+  socket = cut(bore)
+  pilot = hole(deck.top, at: [-44 mm, 27 mm], d: 23 mm, depth: 6 mm)
+  motor_screws = hole(deck.top, at: grid(center: [-44 mm, 27 mm], count: [2, 2], step: [31 mm, 31 mm]), d: 3.4 mm, depth: 6 mm)
+  floor_screws = hole(foot.top, at: [[-56 mm, 72 mm], [0, 74 mm], [33 mm, 72 mm], [33 mm, 28 mm]], d: 5.5 mm)
+  frame back = place(origin: [0, 61.2 mm, 28 mm], z: [0, 1, 0])
+  mast_screw = hole(back, at: [0, 0], d: 6.5 mm, depth: 8 mm)
+  frame side = place(origin: [21.2 mm, 40 mm, 28 mm], z: [1, 0, 0])
+  mast_screw_b = hole(side, at: [0, 0], d: 6.5 mm, depth: 8 mm)
+  frame seats = axis(floor_screws, at: foot.top)
+  frame motor = place(origin: [-44 mm, 27 mm, motor_top], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(motor_screws, at: deck.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

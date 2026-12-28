@@ -1,0 +1,10 @@
+partdown 3
+part "Wellenkupplung 5 auf 8 mm" {
+  material "6061-T6"
+  color "#d5d9dd"
+  bought
+  designation "Kupplung 5 auf 8 mm, 25 mm lang"
+  sketch plan on xy { ring = circle(d: 19 mm) - circle(d: 8.05 mm) }
+  body = extrude(plan, 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

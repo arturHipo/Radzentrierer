@@ -1,0 +1,11 @@
+partdown 3
+part "Karosseriescheibe M6" {
+  material "1018 steel"
+  color "#9aa1a8"
+  bought
+  designation "Karosseriescheibe M6, 30 mm außen, 1,6 mm dick"
+  // Drückt in Ruhe auf den Stößel des Endschalters
+  sketch plan on xy { ring = circle(d: 30 mm) - circle(d: 6.4 mm) }
+  body = extrude(plan, 1.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

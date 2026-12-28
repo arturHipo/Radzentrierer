@@ -1,0 +1,14 @@
+partdown 3
+part "Hutmutter M6" {
+  material "1018 steel"
+  color "#c3c8cd"
+  bought
+  designation "Hutmutter M6, hohe Form (DIN 1587)"
+  // Runde Stahlkuppe tastet die Felge an
+  sketch half on xz { dome = path([0, 0], arc([4.75 mm, 4.75 mm], radius: 4.75 mm, way: ccw), line([4.75 mm, 7 mm]), line([0, 7 mm])) }
+  dome = revolve(half, axis: y)
+  sketch hex_plan on xy(6.5 mm) { hex = ngon(6, across: 10 mm) }
+  hex = extrude(hex_plan, 5.5 mm)
+  bore = hole(hex.end, at: [0, 0], d: 6.05 mm, depth: 7.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

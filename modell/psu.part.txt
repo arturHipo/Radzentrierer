@@ -1,0 +1,30 @@
+partdown 3
+part "Netzteil 24 V" {
+  material "6061-T6"
+  color "#24272b"
+  bought
+  designation "Geschlossenes Netzteil P400W24V vom Neptune 2, vorhanden"
+  // rough: Gewicht geschätzt
+  mass 1000 g
+  // Außenmaße gemessen
+  param length = 255 mm in 150..300 mm "Länge"
+  param height = 115 mm in 80..130 mm "Breite"
+  param thick = 50 mm in 25..60 mm "Dicke"
+  // Steht hochkant. Nullpunkt: Kabelseite, Mitte, unten
+  sketch plan on yz { body = rect(thick, height, center: [0, height / 2], corner: 1 mm) }
+  body = extrude(plan, length)
+  // rough: Lage von Buchse, Schalter und Schlitzen aus dem Foto
+  sketch inlet_plan on xz(-thick / 2) { flange = rect(33 mm, 64 mm, center: [29 mm, 51 mm], corner: 9 mm) }
+  inlet = extrude(inlet_plan, 3 mm, down: true)
+  sketch socket_plan on xz(-thick / 2 - 3 mm) { socket = rect(20 mm, 26 mm, center: [29 mm, 65 mm], corner: 3 mm) }
+  socket = cut(socket_plan, from: -15 mm, depth: 16 mm)
+  sketch rocker_plan on xz(-thick / 2 - 3 mm) { rocker = rect(15 mm, 21 mm, center: [29 mm, 34 mm], corner: 1 mm) }
+  rocker = extrude(rocker_plan, 2 mm, down: true)
+  sketch vent_plan on xz(-thick / 2) { slits = repeat(slot(from: [0, 18 mm], to: [0, 42 mm], width: 3 mm), at: row(from: [82 mm, 0], to: [96 mm, 0], count: 3)) + repeat(slot(from: [0, height - 42 mm], to: [0, height - 18 mm], width: 3 mm), at: row(from: [82 mm, 0], to: [96 mm, 0], count: 3)) }
+  vents = cut(vent_plan, from: -1 mm, depth: 2 mm)
+  // Austritt des 24-V-Kabels
+  sketch exit_plan on yz { exit = slot(from: [0, height / 2 - 9 mm], to: [0, height / 2 + 9 mm], width: 16 mm) }
+  exit = cut(exit_plan, from: -2 mm, depth: 4 mm)
+  color rocker "#d7263d"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

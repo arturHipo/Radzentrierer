@@ -1,0 +1,33 @@
+partdown 3
+part "Endschalter-Modul" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#b3261e"
+  bought
+  designation "Endschalter-Modul 40 x 16 mm mit LED, vorhanden"
+  // Platine 40 x 16 mm ist gemessen
+  param long = 40 mm in 30..50 mm "Platine Länge"
+  param wide = 16 mm in 12..22 mm "Platine Breite"
+  // rough: Lochabstand laut Foto 19,2 mm, von Hand gemessen 21 mm, bitte vor dem Drucken prüfen
+  param pitch = 19 mm in 18..22 mm "Lochabstand"
+  // rough: Lage der Löcher und des Stößels aus dem Foto
+  param hole_in = 2.9 mm in 2..5 mm "Lochmitte bis Schalterkante"
+  param hole_end = 3 mm in 2..5 mm "Lochmitte bis Stirnkante"
+  param plunger_at = 14.4 mm in 8..20 mm "Stößel bis Stirnkante"
+  // Nullpunkt: Schalterkante auf Höhe des Stößels, Bauteile zeigen nach unten
+  sketch plan on xy { board = rect(wide, long, center: [-wide / 2, plunger_at - long / 2]) }
+  board = extrude(plan, 1.6 mm)
+  bores = hole(board.top, at: [[-hole_in, plunger_at - hole_end], [-hole_in, plunger_at - hole_end - pitch]], d: 3.6 mm)
+  // rough: Bauteilhöhen geschätzt
+  sketch body_plan on board.bottom { body = rect(7 mm, 13 mm, center: [-3.6 mm, -2.6 mm]) }
+  body = extrude(body_plan, 5.8 mm)
+  sketch plug_plan on board.bottom { plug = rect(13.6 mm, 11.5 mm, center: [-8.8 mm, 19.9 mm]) }
+  plug = extrude(plug_plan, 6.5 mm)
+  sketch plunger_plan on xz(-1.2 mm) { plunger = rect(1 mm, 1.6 mm, center: [-0.1 mm, -2.9 mm]) }
+  plunger = extrude(plunger_plan, 2.4 mm, down: true)
+  color body "#2b2e33"
+  color plug "#e9ecee"
+  color plunger "#d7263d"
+  frame seat_a = place(origin: [-hole_in, plunger_at - hole_end, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_b = place(origin: [-hole_in, plunger_at - hole_end - pitch, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

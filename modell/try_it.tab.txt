@@ -1,0 +1,103 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "workbench",
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "belt"
+  ]
+ },
+ "joints": {
+  "lift": {
+   "sound": "motor",
+   "friction": "25 N"
+  },
+  "grip": {
+   "sound": "motor",
+   "friction": "15 N"
+  },
+  "spin_wheel": {
+   "friction": "0.003 N·m"
+  }
+ },
+ "camera": {
+  "from": [
+   "28 deg",
+   "9 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "400 mm"
+  ],
+  "span": "1500 mm"
+ },
+ "scenes": [
+  {
+   "title": "Felge prüfen",
+   "duration": "14 s",
+   "inputs": [
+    "main.old = 100 mm"
+   ],
+   "expect": [
+    "joint of grip under 14 mm",
+    "joint of lift over -2 mm"
+   ],
+   "readouts": [
+    {
+     "name": "Seite",
+     "joint": "grip"
+    },
+    {
+     "name": "Höhe",
+     "joint": "lift"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.4 s",
+     "drive": "spin_wheel",
+     "to": "30 deg",
+     "most": "2 N·m",
+     "button": "Rad mit Motor drehen",
+     "hold": "999 s"
+    },
+    {
+     "t": "2 s",
+     "for": "2.5 s",
+     "camera": {
+      "at": [
+       0,
+       0,
+       "230 mm"
+      ],
+      "span": "760 mm"
+     },
+     "button": "Bolzen zustellen"
+    },
+    {
+     "t": "4 s",
+     "for": "3.5 s",
+     "drive": "grip",
+     "to": "13 mm",
+     "most": "60 N",
+     "hold": "999 s"
+    },
+    {
+     "t": "8 s",
+     "for": "3 s",
+     "drive": "lift",
+     "to": "-0.5 mm",
+     "most": "100 N",
+     "hold": "999 s",
+     "button": "Höhe anfahren"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "title": "Radgewicht Nase (edited)",
+ "format": "5.160",
+ "target": 3,
+ "body": "slider_r",
+ "inputs": [
+  "main.old"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1qlljr2166136261;axis=z;parts=1bcgz,1,0 1rgnp,3,0 2hyzw,2,0 3qtsf,1,0 49k5b,2,0 4iv5w,2,0 4v8hu,3,0 5oc6w,1,0 7nbpt,1,0 7nt0o,1,0 7tmys,2,0 8wz28,2,0 a9fwt,3,0 acm94,1,0 bd1yz,1,0 bi7b4,2,0 bohrf,2,1 ddj9l,1,0 de7y7,2,0 ewqef,1,0 g2zoy,4,0 gi6uc,3,0 gxwrm,2,0 gzcab,1,0 ic7df,1,0 jg9o5,2,0 jgpy2,1,0 kjl90,1,0 lbr0u,2,1 mc2u2,1,0 mqyj3,1,1 ojxsz,1,0 q1tia,4,0 q7moh,2,0 qb1be,1,0 qlf9x,1,0 qoksu,1,0 qzfe8,1,0 rrmd8,2,0 skaq5,36,0 t3b50,2,0 wiyr7,1,0 yijcm,1,0;bohrf:contact=50,118,74,116 -22,22,-22,22 505,550,505,522;lbr0u:contact=50,118,51.9,56.1 -22,22,-22,22 505,550,526.6,543.7;mqyj3:contact=50,118,50,54 -22,22,-22,22 505,550,505,550;bohrf:material=PETG;main.old @ main.old:mm1:100 @ main.old=100;mqyj3:layout=415000,0,0,0,523.1,68,44,45;#=1xke5vf",
+  "touches": "0=0.98;0:bohrf=0.98;1=1;1:mqyj3=1;2=1;2:mqyj3=1",
+  "strength": "formed=",
+  "answer": "source=d1qlljr2166136261;axis=z;solid=633842396;strength=2722238779;up=[0,0,1];asked=3525720140;seconds=4",
+  "edges": "19zepie=x 74~118 50~118 near max:118 min:50;1yhaxwi=x 52~52 50~118 near min:50 max:118,y 2.87~2.87 0~13 near min:0 max:13,z 518.97~518.97 516.97~526.07 near min:516.97 max:526.07;m0tk6r=x 52~52 50~118 near min:50 max:118,y -2.87~-2.87 -13~0 near max:0 min:-13,z 518.97~518.97 516.97~526.07 near min:516.97 max:526.07"
+ },
+ "partBox": [
+  [50,-22,505],
+  [118,22,550]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Pfostenkopf",
+   "faces": [
+    "bar flat [0,0,-1] from [50,-22,505] to [118,22,505] 0t7z-lpm3-100-@61qh"
+   ],
+   "between": {
+    "x": ["74 mm","118 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Flanke hinten",
+   "faces": [
+    "vee flat [0,-0.57,0.82] from [50,0,516.97] to [118,13,526.07] 0t7z-lpm3-122-@yke3"
+   ],
+   "spot": ["52 mm","2.87 mm","518.97 mm"],
+   "force": [0,"86.975 N","-124.25 N"],
+   "supports": false
+  },
+  {
+   "name": "Flanke vorn",
+   "faces": [
+    "vee flat [0,0.57,0.82] from [50,-13,516.97] to [118,0,526.07] 0t7z-lpm3-122-@j413"
+   ],
+   "spot": ["52 mm","-2.87 mm","518.97 mm"],
+   "force": [0,"-86.975 N","-124.25 N"],
+   "supports": false
+  }
+ ],
+ "original": {
+  "mark": 1530906131,
+  "setup": "{\"title\":\"Radgewicht Nase\",\"target\":3,\"partBox\":[[50,-22,505],[118,22,550]],\"partUp\":[0,0,1],\"down\":[0,0,-1],\"clamps\":[{\"name\":\"Pfostenkopf\",\"faces\":[\"bar flat [0,0,-1] from [50,-22,505] to [118,22,505] 0t7z-lpm3-100-@61qh\"],\"between\":{\"x\":[74,118]}}],\"forces\":[{\"name\":\"Flanke hinten\",\"faces\":[\"vee flat [0,-0.57,0.82] from [50,0,516.97] to [118,13,526.07] 0t7z-lpm3-122-@yke3\"],\"spot\":[52,2.87,518.97],\"newtons\":[0,87.5,-125],\"supports\":false},{\"name\":\"Flanke vorn\",\"faces\":[\"vee flat [0,0.57,0.82] from [50,-13,516.97] to [118,0,526.07] 0t7z-lpm3-122-@j413\"],\"spot\":[52,-2.87,518.97],\"newtons\":[0,-87.5,-125],\"supports\":false}],\"madeFor\":{\"loads\":\"source=dkpmbhk2166136261;axis=z;parts=1bcgz,1,0 1rgnp,3,0 2hyzw,2,0 3qtsf,1,0 49k5b,2,0 4iv5w,2,0 4v8hu,3,0 5oc6w,1,0 7nbpt,1,0 7nt0o,1,0 7tmys,2,0 8wz28,2,0 a9fwt,3,0 acm94,1,0 bd1yz,1,0 bi7b4,2,0 bohrf,2,1 ddj9l,1,0 de7y7,2,0 ewqef,1,0 gxwrm,2,0 gzcab,1,0 ic7df,1,0 imlea,1,0 jg9o5,2,0 jgpy2,1,0 kjl90,1,0 lbr0u,2,1 mc2u2,1,0 mqyj3,1,1 ojxsz,1,0 q1tia,4,0 qb1be,1,0 qlf9x,1,0 qoksu,1,0 qzfe8,1,0 rrmd8,2,0 skaq5,36,0 t3b50,2,0 uhujd,1,0 uzi12,1,0 wiyr7,1,0 yijcm,1,0;bohrf:contact=50,118,74,116 -22,22,-22,22 505,550,505,522;lbr0u:contact=50,118,51.9,56.1 -22,22,-22,22 505,550,526.6,543.7;mqyj3:contact=50,118,50,54 -22,22,-22,22 505,550,505,550;bohrf:material=PETG;main.old @ main.old:mm1:100 @ main.old=100;mqyj3:layout=415000,0,0,0,523.1,68,44,45;#=1htkj7u\",\"touches\":\"0=0.98;0:bohrf=0.98;1=1;1:mqyj3=1;2=1;2:mqyj3=1\",\"edges\":\"19zepie=x 74~118 50~118 near max:118 min:50;1yhaxwi=x 52~52 50~118 near min:50 max:118,y 2.87~2.87 0~13 near min:0 max:13,z 518.97~518.97 516.97~526.07 near min:516.97 max:526.07;m0tk6r=x 52~52 50~118 near min:50 max:118,y -2.87~-2.87 -13~0 near max:0 min:-13,z 518.97~518.97 516.97~526.07 near min:516.97 max:526.07\"},\"format\":\"5.160\"}"
+ }
+}

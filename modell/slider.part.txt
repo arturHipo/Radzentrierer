@@ -1,0 +1,28 @@
+partdown 3
+part "Achsschieber" {
+  material "PETG"
+  color "#f28c28"
+  made by print(walls: 8, infill: 100)
+  // Gezeichnet für 100 mm Einbaubreite, die Nase liegt bei x = 50
+  sketch section on yz(50 mm) {
+    body = polygon([[-22 mm, 505 mm], [22 mm, 505 mm], [19 mm, 522 mm], [19 mm, 529 mm], [-19 mm, 529 mm], [-19 mm, 522 mm]])
+  }
+  bar = extrude(section, 68 mm)
+  // Ohren halten den Sicherungskeil über der Achse
+  sketch ear_plan on yz(50 mm) { ears = rect(38 mm, 25 mm, center: [0, 537.5 mm], corner: [0, 0, 5 mm, 5 mm]) }
+  ears = extrude(ear_plan, 15 mm)
+  sketch gap_plan on yz { gap = rect(26 mm, 30 mm, center: [0, 544 mm]) }
+  loading_gap = cut(gap_plan)
+  // 110-Grad-Prisma: nimmt Achsen von 9 bis 15 mm auf
+  sketch vee_plan on yz { vee = polygon([[0, 516.97 mm], [13 mm, 526.07 mm], [13 mm, 529.2 mm], [-13 mm, 529.2 mm], [-13 mm, 526.07 mm]]) }
+  vee = cut(vee_plan)
+  // Fenster für den Keil, 1,6 mm hinter der Anlagefläche
+  sketch window_plan on xz { window = rect(4.8 mm, 17.7 mm, center: [54 mm, 535.15 mm]) }
+  window = cut(window_plan)
+  // Marken für 148, 142, 135, 130, 110 und 100 mm, ablesen an der Außenkante des Pfostenkopfs
+  sketch marks_plan on bar.top { lines = repeat(rect(0.8 mm, 4 mm), at: [[92 mm, -16 mm], [95 mm, -16 mm], [98.5 mm, -16 mm], [101 mm, -16 mm], [111 mm, -16 mm], [116 mm, -16 mm]]) }
+  marks = cut(marks_plan, depth: 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(bar.bottom, at: [84 mm, 0])
+}

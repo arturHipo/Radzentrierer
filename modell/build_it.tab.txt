@@ -1,0 +1,748 @@
+{
+ "title": "Build it",
+ "about": "Zuschnitt, Druck, Einkauf und Montage",
+ "show": "build",
+ "format": "4.159",
+ "inputs": [
+  "base.thick = 18 mm",
+  "nema17.length = 40 mm"
+ ],
+ "buy": [
+  {
+   "name": "Birke Multiplex 18 mm, Zuschnitt",
+   "parts": [
+    "base.part"
+   ],
+   "note": "{base.width as length} x {base.depth as length}",
+   "count": 1
+  },
+  {
+   "name": "{material} Filament",
+   "parts": [
+    "head.part",
+    "jaw.part",
+    "post_foot.part",
+    "post_cap.part",
+    "slider.part",
+    "wedge.part",
+    "knob.part",
+    "radial.part",
+    "z_bock.part",
+    "console.part",
+    "panel.part",
+    "switch_mount.part",
+    "drive_bracket.part",
+    "drive_arm.part",
+    "roller.part",
+    "psu_holder.part"
+   ],
+   "note": "Rund {parts.mass as mass} plus Stützen"
+  },
+  {
+   "name": "Nutensteine Nut 6, M6",
+   "note": "Pfosten, Mast und Radantrieb",
+   "count": 12
+  },
+  {
+   "name": "Nutensteine Nut 6, M3",
+   "note": "Hubschiene am Mast",
+   "count": 6
+  },
+  {
+   "name": "M6 Muttern und große Scheiben (18 mm)",
+   "note": "Pfostenfüße von unten",
+   "count": 8
+  },
+  {
+   "name": "M5 Muttern und Scheiben",
+   "note": "Z-Bock 4, Umlenkrolle 1",
+   "count": 5
+  },
+  {
+   "name": "Gewindeeinsätze M3 (4 mm Loch)",
+   "note": "Messkopf 6, Pult 8, Tastarme 4",
+   "count": 18
+  },
+  {
+   "name": "M3 x 12 Zylinderschrauben",
+   "note": "Schienen, Wagen, X-Motor, Frontplatte, Mainboard, Antriebsmotor",
+   "count": 44
+  },
+  {
+   "name": "M3 x 14 mit Mutter",
+   "note": "Spindelmutter",
+   "count": 4
+  },
+  {
+   "name": "M6 x 25 Sechskant mit Mutter",
+   "note": "Klemmknöpfe",
+   "count": 2
+  },
+  {
+   "name": "M4 x 30 mit Mutter und M4 Muttern",
+   "note": "Pult",
+   "count": 2
+  },
+  {
+   "name": "M4 Muttern",
+   "note": "Höhentaster",
+   "count": 2
+  },
+  {
+   "name": "Gewindeeinsätze M4 (5,6 mm Loch)",
+   "note": "Netzteilhalter",
+   "count": 4
+  },
+  {
+   "name": "M4 x 20 mit Scheibe",
+   "note": "Netzteilhalter, von unten durch die Platte",
+   "count": 4
+  },
+  {
+   "name": "M3 x 14 mit Mutter und 5-mm-Hülse",
+   "note": "Display an der Frontplatte",
+   "count": 4
+  },
+  {
+   "name": "Kabelbinder 2,5 mm",
+   "note": "Schalterkabel am Tastarm",
+   "count": 2
+  },
+  {
+   "name": "Neptune-Mainboard V1.2 mit Touchdisplay",
+   "note": "Vorhanden, mit dem originalen Kabelsatz",
+   "count": 1
+  },
+  {
+   "name": "Steckbolzen 5 mm, 40 mm Klemmlänge",
+   "note": "Hält den Radantrieb abgeklappt",
+   "count": 1
+  },
+  {
+   "name": "M6 Stoppmutter und 2 Scheiben",
+   "note": "Drehpunkt des Schwenkarms",
+   "count": 1
+  },
+  {
+   "name": "M3 Gewindeeinsatz und Madenschraube M3 x 8",
+   "note": "Rolle auf der Motorwelle",
+   "count": 1
+  },
+  {
+   "name": "M3 Muttern",
+   "note": "Endschalter-Module am Halter",
+   "count": 4
+  },
+  {
+   "name": "Klettband 20 mm, je 40 cm",
+   "note": "Netzteil in den Haltern",
+   "count": 2
+  },
+  {
+   "name": "Sicherungshalter mit 5-A-Sicherung, träge",
+   "note": "In die Plusleitung des 24-V-Kabels",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Metallsäge oder Kappsäge",
+  "Bohrer 4,5, 5,5, 6,5 mm",
+  "Forstnerbohrer 10, 14 und 20 mm",
+  "Inbusschlüssel 2 bis 5 mm",
+  "Zwei Gabelschlüssel 10 mm",
+  "Lötkolben für Gewindeeinsätze",
+  "Gewindebohrer M6 mit Schneidöl"
+ ],
+ "making": [
+  {
+   "parts": [
+    "base.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Grundplatte bohren",
+     "note": "Platte auf Maß sägen, Kanten schleifen.\nMitten von oben anreißen, erst mit 3 mm vorbohren.\nVon unten 7 mm tief senken, dann durchbohren.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "post_holes + z_holes + console_holes + psu_holes + core_holes"
+      },
+      {
+       "tool": "drill",
+       "on": "nut_cups",
+       "up": "-z",
+       "using": [
+        "forstner_bit"
+       ]
+      },
+      {
+       "tool": "drill",
+       "on": "post_holes + z_holes + console_holes + psu_holes + core_holes"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Gummifüße anschrauben",
+   "note": "Platte umdrehen und die Füße an die Ecken setzen.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "-z"
+    },
+    {
+     "add": "rubber",
+     "on": "base",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Z-Motor in den Bock schrauben",
+   "note": "Motor von unten in den Bock stecken, vier M3 x 10 von oben.\nDann beides zusammen auf die Platte stellen und die Kupplung auf die Welle setzen.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    },
+    {
+     "add": "motor_z",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "zbock",
+     "on": "motor_z",
+     "from": "+z"
+    },
+    {
+     "add": "m3_z",
+     "on": "zbock",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "coupler",
+     "on": "motor_z",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Bock anschrauben und Mast einsetzen",
+   "note": "Vier M5 x 25 durch die Platte.\nMast ganz einschieben und mit zwei M6 klemmen.",
+   "moves": [
+    {
+     "add": "m5_z",
+     "on": "zbock",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "mast",
+     "on": "zbock",
+     "from": "+z"
+    },
+    {
+     "add": "m6[4]",
+     "on": "zbock",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "m6[5]",
+     "on": "zbock",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Pfostenfüße anschrauben",
+   "note": "M6 x 85 von oben durch Fuß und Platte.\nUnten große Scheibe und Mutter. Beide Füße noch nicht ganz festziehen.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "foot_r",
+      "foot_l"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "m6l_r",
+     "on": "foot_r",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "m6l_l",
+     "on": "foot_l",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Hubschiene montieren",
+   "note": "Schiene mit M3-Nutensteinen mittig auf den Mast.\nWagen nicht von der Schiene rutschen lassen, sonst fallen die Kugeln heraus.",
+   "moves": [
+    {
+     "add": "rail_z",
+     "on": "mast",
+     "from": "-y"
+    },
+    {
+     "add": "car_z",
+     "on": "rail_z",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Messkopf vorbereiten",
+   "note": "Sechs Gewindeeinsätze einschmelzen.\nMessingmutter mit vier M3 x 14 von oben, X-Motor mit vier M3 x 12 von vorn.",
+   "moves": [
+    {
+     "add": "head",
+     "on": "car_z",
+     "from": "-y"
+    },
+    {
+     "add": "brass",
+     "on": "head",
+     "from": "+z"
+    },
+    {
+     "add": "motor_x",
+     "on": "head",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Spindel einsetzen",
+   "note": "Spindel von oben durch die Mutter bis in die Kupplung drehen, dann klemmen.\nDen Kopf von Hand ganz hoch und runter fahren. Er muss leicht laufen.",
+   "moves": [
+    {
+     "add": "spindle",
+     "on": "coupler",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Querschiene und Riemenscheiben",
+   "note": "Schiene mit sechs M3 x 12.\nRiemenscheibe auf die Welle, Umlenkrolle ins Langloch.",
+   "moves": [
+    {
+     "add": "rail_x",
+     "on": "head",
+     "from": "-y"
+    },
+    {
+     "add": "car_x",
+     "on": "rail_x",
+     "from": "-y"
+    },
+    {
+     "add": "pulley",
+     "on": "motor_x",
+     "from": "-y"
+    },
+    {
+     "add": "idler",
+     "on": "head",
+     "from": "-y"
+    },
+    {
+     "add": "m5_i",
+     "on": "idler",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Riemen und Tastarme",
+   "note": "Beide Riemenenden stoßen in der Klemme des rechten Arms zusammen, der linke Arm greift den unteren Riementrum.\nMit M3 x 12 auf die Wagen schrauben und den Riemen spannen.",
+   "moves": [
+    {
+     "add": "belt",
+     "on": "pulley",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "jaw_r",
+      "jaw_l"
+     ],
+     "on": "car_x",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Metallbolzen einsetzen",
+   "note": "Der Bolzen muss leicht gleiten. Klemmt er, die Bohrung mit einem 6,2-mm-Bohrer von Hand nachreiben und dünn fetten.\nFeder, Mutter und Hutmutter innen vor die Bohrung halten, den Bolzen mit Scheibe von außen durchstecken und eindrehen.\nDie Feder auf 12 mm vorspannen und kontern.\nArme zusammenfahren: Die Kuppen sollen sich in der Mitte des Messkopfs berühren.",
+   "moves": [
+    {
+     "add": "spring[0]",
+     "on": "jaw_r",
+     "from": "-y"
+    },
+    {
+     "add": "nut6[0]",
+     "on": "jaw_r",
+     "from": "-y"
+    },
+    {
+     "add": "tip[0]",
+     "on": "jaw_r",
+     "from": "-y"
+    },
+    {
+     "add": "washer[0]",
+     "on": "jaw_r",
+     "from": "+x"
+    },
+    {
+     "add": "hexbolt[0]",
+     "on": "jaw_r",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "spring[1]",
+     "on": "jaw_l",
+     "from": "-y"
+    },
+    {
+     "add": "nut6[1]",
+     "on": "jaw_l",
+     "from": "-y"
+    },
+    {
+     "add": "tip[1]",
+     "on": "jaw_l",
+     "from": "-y"
+    },
+    {
+     "add": "washer[1]",
+     "on": "jaw_l",
+     "from": "-x"
+    },
+    {
+     "add": "hexbolt[1]",
+     "on": "jaw_l",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Endschalter einstellen",
+   "note": "Zuerst den langen Metallhebel vom Schalter abziehen, die Scheibe drückt direkt auf den Stößel.\nProbe: eine gerade Kante auf die Platinenkante am Stößel drücken. Es muss klicken, bevor die Kante anliegt.\nM3-Muttern hinten in die Nuten legen, Halter mit zwei Senkschrauben M3 x 8 an den Arm schrauben. Beide Halter sind gleich.\nModul mit dem Schalter zum Arm hin auflegen und mit zwei M3 x 10 lose anschrauben. Rechts zeigt der Stecker nach unten, links nach oben.\nModul nach außen schieben, bis der Schalter an der Scheibe klickt, dann noch 0,3 mm weiter und festziehen.\nDie Kuppe eindrücken: Der Schalter soll nach weniger als 1 mm umschalten und beim Loslassen zurück.\nKabel mit Kabelbinder am Arm sichern und eine Schlaufe für den ganzen Weg lassen.",
+   "moves": [
+    {
+     "add": "mount[0]",
+     "on": "jaw_r",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "m3_t[0]",
+      "m3_t[1]"
+     ],
+     "on": "mount[0]",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "switch[0]",
+     "on": "mount[0]",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "m3_s[0]",
+      "m3_s[1]"
+     ],
+     "on": "switch[0]",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "mount[1]",
+     "on": "jaw_l",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "m3_t[2]",
+      "m3_t[3]"
+     ],
+     "on": "mount[1]",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "switch[1]",
+     "on": "mount[1]",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "m3_s[2]",
+      "m3_s[3]"
+     ],
+     "on": "switch[1]",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Höhentaster anschrauben",
+   "note": "Zwei M4 x 20 mit Mutter hinten.",
+   "moves": [
+    {
+     "add": "radial",
+     "on": "head",
+     "from": "-y"
+    },
+    {
+     "add": "m4",
+     "on": "radial",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Pfosten einsetzen",
+   "note": "Vorher in die untere Kernbohrung der Pfosten und des Mastes ein M6-Gewinde schneiden, mindestens 22 mm tief. Der Kern hat je nach Hersteller 5 bis 5,5 mm, beides passt. Das Ende muss rechtwinklig gesägt sein.\nNutensteine in die vordere und hintere Nut legen, Pfosten bis auf die Platte schieben und mit einem Winkel ausrichten. Noch nicht festziehen.",
+   "moves": [
+    {
+     "add": "post",
+     "on": "foot_r",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "m6f[0]",
+      "m6f[2]"
+     ],
+     "on": "foot_r",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "m6f[1]",
+      "m6f[3]"
+     ],
+     "on": "foot_r",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Profile von unten verschrauben",
+   "note": "Den Ständer vorsichtig auf die Seite legen, zu zweit geht es leichter.\nJe eine M6 x 30 mit großer Scheibe durch die Platte in beide Pfosten und den Mast drehen.\nWieder aufstellen, Winkel prüfen. Dann erst diese drei M6, danach die Schrauben der Füße und des Z-Bocks festziehen.",
+   "moves": [
+    {
+     "add": "core_bolt",
+     "on": "base",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Pfostenköpfe aufsetzen",
+   "note": "M6-Mutter innen in die Tasche legen.\nKopf bis zum Anschlag aufstecken und klemmen.",
+   "moves": [
+    {
+     "add": [
+      "cap_r",
+      "cap_l"
+     ],
+     "on": "post",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "m6[0]",
+      "m6[2]"
+     ],
+     "on": "cap_r",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "m6[1]",
+      "m6[3]"
+     ],
+     "on": "cap_r",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Achsschieber einschieben",
+   "note": "Von außen in die Führung schieben.\nDie Striche stehen von innen nach außen für 148, 142, 135, 130, 110 und 100 mm. Der passende Strich liegt an der Außenkante des Pfostenkopfs.",
+   "moves": [
+    {
+     "add": "slider_r",
+     "on": "cap_r",
+     "from": "+x"
+    },
+    {
+     "add": "slider_l",
+     "on": "cap_l",
+     "from": "-x"
+    },
+    {
+     "add": "knob",
+     "on": "cap_r",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Radantrieb anbauen",
+   "note": "Bock hinten in die Nut des Mastes setzen, noch nicht festziehen. Steht das Netzteil schon, geht die untere Schraube nur mit einem kurzen Winkelschlüssel.\nFeder auf die Zapfen stecken, Arm einsetzen, M6-Drehbolzen mit Stoppmutter nur so fest, dass der Arm leicht schwenkt.\nMotor mit vier M3 x 12 anschrauben, Rolle mit Madenschraube auf die Welle, dann das Schlauchstück aufziehen.\nNach dem Einlegen des Rades den Bock so hoch schieben, dass die Rolle anliegt und die Feder etwa 18 mm lang ist.\nZum Abklappen den Griff nach unten drücken und den Steckbolzen einstecken.",
+   "moves": [
+    {
+     "add": "drive_bracket",
+     "on": "mast",
+     "from": "+y"
+    },
+    {
+     "add": "m6_d",
+     "on": "drive_bracket",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "drive_spring",
+     "on": "drive_bracket",
+     "from": "+y"
+    },
+    {
+     "add": "drive_arm",
+     "on": "drive_bracket",
+     "from": "+y"
+    },
+    {
+     "add": "m6_p",
+     "on": "drive_bracket",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "motor_r",
+     "on": "drive_arm",
+     "from": "+x"
+    },
+    {
+     "add": "roller",
+     "on": "motor_r",
+     "from": "-x"
+    },
+    {
+     "add": "tread",
+     "on": "roller",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Netzteil einsetzen",
+   "note": "Vor dem ersten Einstecken prüfen, ob das Netzteil einen Umschalter für die Spannung hat. Er muss auf 230 V stehen.\nHalter von unten mit vier M4 x 20 verschrauben. Netzteil hochkant von rechts einschieben, Buchse und Schalter nach hinten, 24-V-Kabel links. Mit Klettband festspannen.\nLüftungsschlitze, Buchse und Schalter frei lassen. Das Gehäuse bleibt zu.\nNur mit einem Netzkabel mit Schutzkontakt an einer geerdeten Steckdose betreiben.\nKabel durch das Pult ziehen, solange der Netzstecker gezogen ist.",
+   "moves": [
+    {
+     "add": "psu_holder",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "psu",
+     "on": "psu_holder[0]",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Bedienpult montieren",
+   "note": "Pult mit zwei M4 x 30 festschrauben, Mainboard mit vier M3 auf die Dome.\nDisplay mit M3 x 14 und 5-mm-Hülsen hinter die Frontplatte.\nDie Originalkabel zuordnen: X-Motor bewegt die Tastbolzen, Z-Motor den Messkopf, Y-Motor das Rad. Rechter Endschalter an X, linker an Y.\nEndschalter: Reihenfolge am Stecker mit der Beschriftung S, G und V am Mainboard vergleichen. Vertauscht gibt es einen Kurzschluss.\n24-V-Kabel mit XT60 links einführen, Sicherung in die Plusleitung, Plus und Minus vor dem Anstecken messen.\nKabel rechts hinten herausführen und so verlegen, dass sie dem Messkopf folgen.\nLängen ab Mainboard, mit Reserve, aus dem Modell geschätzt: Z-Motor 35 cm, X-Motor 50 cm, Rad-Motor 60 cm, Endschalter je 55 cm, 24 V 45 cm. Vor dem Kürzen am Ständer anhalten.",
+   "moves": [
+    {
+     "add": "console",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "board",
+     "on": "console",
+     "from": [
+      0,
+      -0.236,
+      0.972
+     ]
+    },
+    {
+     "add": "screen",
+     "on": "console",
+     "from": [
+      0,
+      -0.5547,
+      0.8321
+     ]
+    },
+    {
+     "add": "panel",
+     "on": "console",
+     "from": [
+      0,
+      -0.5547,
+      0.8321
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rad einlegen",
+   "note": "Radantrieb abklappen und mit dem Steckbolzen sichern.\nAchse in beide Prismen legen, dann die Keile handfest einschieben.\nErst danach die Tastbolzen zustellen.\nZum Schluss den Steckbolzen ziehen und die Rolle langsam an die Felge lassen.",
+   "moves": [
+    {
+     "add": "wheel",
+     "on": "slider_r",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "wedge_r",
+      "wedge_l"
+     ],
+     "on": "slider_r",
+     "from": "-y"
+    }
+   ]
+  }
+ ]
+}

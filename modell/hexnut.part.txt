@@ -1,0 +1,10 @@
+partdown 3
+part "Sechskantmutter M6" {
+  material "1018 steel"
+  color "#9aa1a8"
+  bought
+  designation "Sechskantmutter M6"
+  sketch plan on xy { hex = ngon(6, across: 10 mm) - circle(d: 6.05 mm) }
+  body = extrude(plan, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

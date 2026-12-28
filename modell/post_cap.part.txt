@@ -1,0 +1,30 @@
+partdown 3
+part "Pfostenkopf" {
+  material "PETG"
+  color "#1f7a80"
+  made by print(walls: 5, infill: 40)
+  sketch sleeve_plan on xy(455 mm) { outline = rect(42 mm, 42 mm, center: [95 mm, 0], corner: 4 mm) }
+  sleeve = extrude(sleeve_plan, 32 mm)
+  // Kopf weitet sich zur Führung hin auf
+  sketch low on sleeve.top { outline = rect(42 mm, 42 mm, center: [95 mm, 0], corner: 4 mm) }
+  sketch high on xy(501 mm) { outline = rect(42 mm, 63 mm, center: [95 mm, 0], corner: 4 mm) }
+  flare = loft([low, high])
+  sketch block_plan on xy(501 mm) { outline = rect(42 mm, 63 mm, center: [95 mm, 0], corner: 4 mm) }
+  block = extrude(block_plan, 21 mm)
+  sketch bore_top on xy(500 mm) { outline = rect(30.4 mm, 30.4 mm, center: [95 mm, 0], corner: 1 mm) }
+  // Das Profil stößt oben an, das Radgewicht geht direkt in den Pfosten
+  socket = cut(bore_top, depth: 50 mm)
+  // Schwalbenschwanz, damit der Schieber nicht abheben kann
+  sketch channel on yz { outline = polygon([[-22.3 mm, 504.8 mm], [22.3 mm, 504.8 mm], [19.2 mm, 522.1 mm], [19.2 mm, 530 mm], [-19.2 mm, 530 mm], [-19.2 mm, 522.1 mm]]) }
+  guide = cut(channel)
+  // Klemmschraube M6 mit Rändelknopf, Mutter liegt in der Führung
+  clamp_hole = hole(block.front, at: [95 mm, 513 mm], d: 6.5 mm, depth: 14 mm)
+  sketch nut_plan on xz(18 mm) { hex = move(ngon(6, across: 10.3 mm), by: [95 mm, 513 mm]) }
+  nut_pocket = cut(nut_plan, from: -7.5 mm, depth: 7.5 mm)
+  side_screws = hole(sleeve.front, at: [95 mm, 471 mm], d: 6.5 mm)
+  frame clamp = place(origin: [95 mm, -31.5 mm, 513 mm], z: [0, -1, 0])
+  frame m6_front = place(origin: [95 mm, -21 mm, 471 mm], z: [0, -1, 0])
+  frame m6_back = place(origin: [95 mm, 21 mm, 471 mm], z: [0, 1, 0])
+  frame print_bed = place(sleeve.bottom, at: [95 mm, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

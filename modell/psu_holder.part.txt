@@ -1,0 +1,18 @@
+partdown 3
+part "Netzteilhalter" {
+  material "PETG"
+  color "#1f7a80"
+  made by print(walls: 5, infill: 40)
+  use psu = part("psu.part")
+  let half = psu.thick / 2 + 0.8 mm
+  // Nullpunkt: Mitte der Auflage, auf der Platte. Das Netzteil steht 10 mm höher, damit unten Luft durchkommt
+  sketch side_view on yz(-15 mm) { outline = polygon([[-half - 4 mm, 0], [half + 3.5 mm, 0], [half + 3.5 mm, 28 mm], [half, 28 mm], [half, 10 mm], [-half, 10 mm], [-half, 100 mm], [-half - 4 mm, 100 mm]], corner: 0.8 mm) }
+  saddle = extrude(side_view, 30 mm)
+  // Schlitze für 20-mm-Klettband, das über das Netzteil gespannt wird
+  sketch strap_plan on xz(100 mm) { slits = rect(22 mm, 3 mm, center: [0, 21 mm], corner: 1 mm) + rect(22 mm, 3 mm, center: [0, 92 mm], corner: 1 mm) }
+  straps = cut(strap_plan, depth: 200 mm)
+  inserts = hole(saddle.bottom, at: [[0, 15 mm], [0, -15 mm]], d: 5.6 mm, depth: 9 mm)
+  frame psu_at = place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-15 mm, 0, 50 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

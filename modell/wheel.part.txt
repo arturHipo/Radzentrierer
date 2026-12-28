@@ -1,0 +1,26 @@
+partdown 3
+part "Laufrad 28 Zoll" {
+  material "6061-T6"
+  color "#b9bfc5"
+  bought
+  designation ""
+  mass 900 g
+  // Achse liegt auf X, Felge 25 mm breit für ETRTO 622
+  sketch rim_section on xy { rim = polygon([[-12.5 mm, 322 mm], [-12.5 mm, 306 mm], [-5 mm, 297 mm], [5 mm, 297 mm], [12.5 mm, 306 mm], [12.5 mm, 322 mm], [10.8 mm, 322 mm], [10.8 mm, 311 mm], [4 mm, 308 mm], [-4 mm, 308 mm], [-10.8 mm, 311 mm], [-10.8 mm, 322 mm]]) }
+  rim = revolve(rim_section, axis: x)
+  sketch hub_section on xy { hub = polygon([[-50 mm, 0], [50 mm, 0], [50 mm, 8 mm], [44 mm, 8 mm], [44 mm, 13 mm], [36 mm, 14 mm], [36 mm, 20 mm], [33 mm, 20 mm], [31 mm, 13 mm], [-31 mm, 13 mm], [-33 mm, 20 mm], [-36 mm, 20 mm], [-36 mm, 14 mm], [-44 mm, 13 mm], [-44 mm, 8 mm], [-50 mm, 8 mm]]) }
+  hub = revolve(hub_section, axis: x)
+  sketch axle_section on xy { axle = rect(108 mm, 5 mm, center: [0, 2.5 mm]) }
+  axle = revolve(axle_section, axis: x)
+  // 32 Speichen, gekreuzt
+  spoke_a = tube(along: [[34.500 mm, 17.000 mm, 0.000 mm], [3.000 mm, 121.614 mm, 273.150 mm]], d: 2 mm)
+  spokes_a = spin(spoke_a, count: 8, about: x)
+  spoke_b = tube(along: [[34.500 mm, 15.706 mm, 6.506 mm], [3.000 mm, 216.887 mm, -205.818 mm]], d: 2 mm)
+  spokes_b = spin(spoke_b, count: 8, about: x)
+  spoke_c = tube(along: [[-34.500 mm, 16.673 mm, 3.317 mm], [-3.000 mm, 65.989 mm, 291.627 mm]], d: 2 mm)
+  spokes_c = spin(spoke_c, count: 8, about: x)
+  spoke_d = tube(along: [[-34.500 mm, 14.135 mm, 9.445 mm], [-3.000 mm, 252.873 mm, -159.551 mm]], d: 2 mm)
+  spokes_d = spin(spoke_d, count: 8, about: x)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hub_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

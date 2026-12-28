@@ -1,0 +1,10 @@
+partdown 3
+part "Andruckfeder" {
+  material "1018 steel"
+  color "#c9a227"
+  bought
+  designation "Druckfeder Draht 1,2 mm, außen 12 mm, 27 mm lang, etwa 2,7 N/mm"
+  // Eingebaut 18 mm lang, drückt die Rolle mit rund 8 N an die Felge
+  wire = tube(along: helix(d: 10.8 mm, pitch: 2.8 mm, turns: 6, about: place(origin: [0, 0, 0.6 mm], z: [0, 0, 1], x: [1, 0, 0])), d: 1.16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

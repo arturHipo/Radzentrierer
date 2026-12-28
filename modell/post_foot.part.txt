@@ -1,0 +1,33 @@
+partdown 3
+part "Pfostenfuß" {
+  material "PETG"
+  color "#1f7a80"
+  made by print(walls: 8, infill: 100)
+  // Bodenflansch, vier M6-Schrauben durch das Multiplex
+  sketch plan on xy { outline = rect(77 mm, 96 mm, center: [109.5 mm, 0], corner: 9 mm) }
+  flange_plate = extrude(plan, 8 mm)
+  sketch sleeve_plan on xy { outline = rect(48 mm, 48 mm, center: [95 mm, 0], corner: 5 mm) }
+  sleeve = extrude(sleeve_plan, 72 mm)
+  // why: Die M6-Schrauben laufen durch die volle Höhe und halten die Druckschichten zusammen, der Flansch allein riss im Test ab
+  sketch column_plan on xy {
+    columns = repeat(circle(d: 20 mm), at: [[81.5 mm, 38 mm], [81.5 mm, -38 mm], [138 mm, 38 mm], [138 mm, -38 mm]])
+    web_a = slot(from: [105 mm, 14 mm], to: [138 mm, 38 mm], width: 14 mm)
+    web_b = slot(from: [105 mm, -14 mm], to: [138 mm, -38 mm], width: 14 mm)
+    web_c = rect(16 mm, 60 mm, center: [81.5 mm, 0])
+    // Dicke Außenwand nimmt den Hebeldruck des Pfostens auf
+    back = rect(18 mm, 36 mm, center: [122 mm, 0], corner: 3 mm)
+    outline = columns + back + web_a + web_b + web_c
+  }
+  columns = extrude(column_plan, 72 mm)
+  // Aufnahme für das Profil, 0,2 mm Luft je Seite
+  sketch bore on xy { outline = rect(30.4 mm, 30.4 mm, center: [95 mm, 0], corner: 1 mm) }
+  socket = cut(bore)
+  floor_screws = hole(columns.top, at: [[81.5 mm, 38 mm], [81.5 mm, -38 mm], [138 mm, 38 mm], [138 mm, -38 mm]], d: 6.5 mm, counterbore_d: 13 mm, counterbore_depth: 7 mm)
+  // M6 in Nutensteine: vorn und hinten
+  side_screws = hole(sleeve.front, at: [95 mm, 36 mm], d: 6.5 mm)
+  frame head_seats = axis(floor_screws, at: columns.top)
+  frame m6_front = place(origin: [95 mm, -24 mm, 36 mm], z: [0, -1, 0])
+  frame m6_back = place(origin: [95 mm, 24 mm, 36 mm], z: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange_plate.bottom, at: [109.5 mm, 0])
+}

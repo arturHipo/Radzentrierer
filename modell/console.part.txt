@@ -1,0 +1,38 @@
+partdown 3
+part "Bedienpult" {
+  material "PETG"
+  color "#1f7a80"
+  made by print(walls: 3, infill: 20, supports: true)
+  use board = part("mainboard.part")
+  let back = -113 mm
+  let bx = board.hole_w / 2
+  let cx = board.hole_shift
+  let by = board.hole_d / 2
+  let mid_y = -162.5 mm
+  let posts_at = [[cx - bx, mid_y - by], [cx + bx, mid_y - by], [cx - bx, mid_y + by], [cx + bx, mid_y + by]]
+  // why: vorn 8 mm Luft, sonst lässt sich das Mainboard mit USB-Buchse nicht unter die Oberkante schieben
+  sketch side_view on yz(-80 mm) { outline = polygon([[-220 mm, 0], [back, 0], [back, 90 mm], [-140 mm, 90 mm], [-220 mm, 36.667 mm]]) }
+  body = extrude(side_view, 160 mm)
+  soft_back = fillet(edges(body, vertical), 5 mm)
+  sketch inside on yz(-77 mm) { room = polygon([[-217 mm, 3 mm], [back - 3 mm, 3 mm], [back - 3 mm, 87 mm], [-139.1 mm, 87 mm], [-139.1 mm, 100 mm], [-217 mm, 100 mm]]) }
+  room = cut(inside, from: -154 mm, depth: 154 mm)
+  // Vier Dome mit M3-Gewindeeinsätzen für das Neptune-Mainboard, Lage kommt aus dessen Maßen
+  sketch posts_plan on xy(2 mm) { posts = repeat(circle(d: 7 mm), at: posts_at) }
+  posts = extrude(posts_plan, 8 mm)
+  inserts = hole(posts.end, at: posts_at, d: 4 mm, depth: 6 mm)
+  floor_screws = hole(body.bottom, at: [[-66 mm, 145 mm], [66 mm, 145 mm]], d: 4.5 mm, depth: 5 mm)
+  // Kabel zu Motoren und Tastern, links das 24-V-Kabel mit Platz für einen XT60-Stecker
+  sketch ports_plan on xz(-back) { cable = rect(26 mm, 12 mm, center: [30 mm, 20 mm], corner: 3 mm)
+    supply = rect(22 mm, 14 mm, center: [-58 mm, 21 mm], corner: 3 mm)
+    vents = repeat(slot(from: [0, 50 mm], to: [0, 74 mm], width: 3 mm), at: row(from: [-40 mm, 0], to: [40 mm, 0], count: 11)) }
+  ports = cut(ports_plan, from: -4 mm, depth: 8 mm)
+  frame panel = place(origin: [0, -180 mm, 63.333 mm], z: [0, -0.5547, 0.83205], x: [1, 0, 0])
+  // Eckdome mit M3-Gewindeeinsätzen für die Frontplatte
+  sketch dome_plan on panel { domes = repeat(circle(d: 9 mm), at: grid(center: [0, 0], count: [2, 2], step: [148 mm, 83 mm])) }
+  domes = extrude(dome_plan, 14 mm, down: true)
+  sketch insert_plan on panel { bores = repeat(circle(d: 4 mm), at: grid(center: [0, 0], count: [2, 2], step: [148 mm, 83 mm])) }
+  panel_inserts = cut(insert_plan, depth: 7 mm)
+  frame board_at = place(origin: [0, mid_y, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}
